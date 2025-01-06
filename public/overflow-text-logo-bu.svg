@@ -1,0 +1,5 @@
+<!-- The black text logo with orange O -->
+<svg width="2000" height="512" viewBox="0 0 2000 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="256" cy="256" r="256" fill="#FE5900"/>
+  <path d="M600 400V112h800v288H600z M1500 400V112h400v288h-400z" fill="black"/>
+</svg>
