@@ -1,34 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronRight } from "lucide-react";
+import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
 import { ProcessVisualization } from "@/components/hero/process-visualization";
+
+// Dynamically import motion components for client-side rendering
+const MotionDiv = dynamic(() => import("framer-motion").then((mod) => mod.motion.div), { ssr: false });
 
 export function Hero() {
   return (
     <div className="min-h-[75vh] bg-black flex items-center justify-center px-4 pt-12">
-      {/* Add style block for @import */}
-      <style>
-        {`@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Gabarito&family=Mouse+Memoirs&family=Outfit:wght@100..900&display=swap');`}
-      </style>
-
       <div className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
         {/* Left Column - Content */}
-        <motion.div
+        <MotionDiv
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
           <div className="max-w-4xl mx-auto text-center lg:text-left relative z-10">
             {/* Logo */}
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="mb-8"
-            >
+            <div className="mb-8">
               <Image
                 src="/overflow-text-logo.svg"
                 alt="Overflow"
@@ -43,73 +35,48 @@ export function Hero() {
                 height={120}
                 className="lg:hidden mx-auto"
               />
-            </motion.div>
+            </div>
 
-            <motion.h1
-              className="text-4xl md:text-6xl font-bold text-white mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
               Design your brand with real humans
               <span
                 className="text-sm md:text-lg font-normal ml-2 align-top inline-block"
                 style={{
                   fontFamily: "'Chewy', sans-serif",
-                  color: "#FF006E", // Keep the color of the text
+                  color: "#FF006E",
                 }}
               >
                 not AI 🤖
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.div
-              className="mt-4 space-y-4"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-            >
+            <div className="mt-4 space-y-4">
               <h2 className="text-lg md:text-xl text-gray-400">
                 Unlimited graphic design service for ambitious brands:
               </h2>
               <ul className="space-y-2 text-gray-300 text-base md:text-lg">
-                <motion.li
-                  className="flex items-center justify-center lg:justify-start"
-                  whileHover={{ scale: 1.05 }}
-                >
+                <li className="flex items-center justify-center lg:justify-start">
                   <span className="text-[#FE5900] mr-2">✓</span>
                   Dedicated design team
-                </motion.li>
-                <motion.li
-                  className="flex items-center justify-center lg:justify-start"
-                  whileHover={{ scale: 1.05 }}
-                >
+                </li>
+                <li className="flex items-center justify-center lg:justify-start">
                   <span className="text-[#FF006E] mr-2">✓</span>
                   48-hour turnaround time
-                </motion.li>
-                <motion.li
-                  className="flex items-center justify-center lg:justify-start"
-                  whileHover={{ scale: 1.05 }}
-                >
+                </li>
+                <li className="flex items-center justify-center lg:justify-start">
                   <span className="text-[#B8FF02] mr-2">✓</span>
                   Unlimited design requests
-                </motion.li>
+                </li>
               </ul>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="mt-8"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-            >
+            <div className="mt-8">
               <Button
                 size="lg"
                 className="bg-[#FE5900] hover:bg-[#FF006E] text-white px-6 py-4 text-lg transform transition-all duration-300 hover:scale-105"
                 onClick={() => window.open("https://bit.ly/CallWithOverflow")}
               >
                 Book Your Free Design Call Today
-                <ChevronRight className="ml-2" />
               </Button>
               <p className="text-gray-400 mt-4 text-sm">
                 Companies that prioritize design experience a 41% increase in market share and a 50% boost in customer loyalty.
@@ -122,19 +89,19 @@ export function Hero() {
                   (Source: Adobe)
                 </a>
               </p>
-            </motion.div>
+            </div>
           </div>
-        </motion.div>
+        </MotionDiv>
 
         {/* Right Column - Process Visualization */}
-        <motion.div
+        <MotionDiv
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           className="flex justify-center"
         >
           <ProcessVisualization />
-        </motion.div>
+        </MotionDiv>
       </div>
     </div>
   );
