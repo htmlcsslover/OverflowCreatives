@@ -1,0 +1,6 @@
+<!-- The orange circle logo -->
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="540" cy="540" r="540" fill="#FE5900"/>
+  <circle cx="540" cy="540" r="400" fill="#B8FF02"/>
+  <circle cx="540" cy="540" r="260" fill="#FF006E"/>
+</svg>
