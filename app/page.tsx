@@ -16,4 +16,6 @@ export default function Home() {
       <Pricing />
       {/* <Testimonials /> */}
       <CtaSection />
-    </
+    </main>
+  );
+}
