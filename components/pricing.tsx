@@ -23,10 +23,6 @@ export function Pricing() {
     5000
   );
 
-  const totalHours = timelineItems
-    .filter((item) => typeof item.hours === "number")
-    .reduce((acc, item) => acc + item.hours, 0);
-
   return (
     <section className="py-20 bg-gray-50">
       <div className="container mx-auto px-4">
