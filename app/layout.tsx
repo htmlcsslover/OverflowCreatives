@@ -13,7 +13,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="font-gabarito">
+      <head>
+        <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon" />
+      </head>
+      <body>
         {children}
       </body>
     </html>
