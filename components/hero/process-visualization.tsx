@@ -1,30 +1,30 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { RefreshCw, FileText, Clock, MessageSquare, Download } from 'lucide-react';
-import { ProcessStep } from './process-step';
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { RefreshCw, FileText, Clock, MessageSquare, Download } from "lucide-react";
+import { ProcessStep } from "./process-step";
 
 const processSteps = [
   {
     icon: <FileText className="w-6 h-6 text-white" />,
     title: "Submit design brief",
-    description: "Tell us what you need"
+    description: "Tell us what you need",
   },
   {
     icon: <Clock className="w-6 h-6 text-white" />,
     title: "2-3 day delivery",
-    description: "Quick turnaround time"
+    description: "Quick turnaround time",
   },
   {
     icon: <MessageSquare className="w-6 h-6 text-white" />,
     title: "Unlimited revisions",
-    description: "Until you're satisfied"
+    description: "Until you're satisfied",
   },
   {
     icon: <Download className="w-6 h-6 text-white" />,
     title: "Get final files",
-    description: "Ready to use"
+    description: "Ready to use",
   },
 ];
 
@@ -69,18 +69,38 @@ export function ProcessVisualization() {
             <motion.div
               key={index}
               initial={{ opacity: 0, x: 10 }}
-              animate={{ 
+              animate={{
                 opacity: activeStep === index ? 1 : 0.5,
                 x: 0,
-                scale: activeStep === index ? 1 : 0.98
+                scale: activeStep === index ? 1 : 0.98,
               }}
               exit={{ opacity: 0, x: -10 }}
               transition={{ duration: 0.2 }}
             >
               <ProcessStep
                 icon={step.icon}
-                title={step.title}
-                description={step.description}
+                title={
+                  <span
+                    style={{
+                      fontFamily: "'Outfit', sans-serif",
+                      fontWeight: 800,
+                      fontSize: "1.25rem",
+                    }}
+                  >
+                    {step.title}
+                  </span>
+                }
+                description={
+                  <span
+                    style={{
+                      fontFamily: "'Outfit', sans-serif",
+                      fontWeight: 500,
+                      fontSize: "1rem",
+                    }}
+                  >
+                    {step.description}
+                  </span>
+                }
                 isActive={activeStep === index}
                 isLast={index === processSteps.length - 1}
                 onClick={() => handleStepClick(index)}
@@ -89,7 +109,7 @@ export function ProcessVisualization() {
           ))}
         </AnimatePresence>
       </div>
-      
+
       <motion.button
         className="w-full p-4 bg-[#B8FF02] text-black rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-white transition-colors duration-300"
         whileHover={{ scale: 1.02 }}

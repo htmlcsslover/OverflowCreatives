@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { FeatureCard } from "./feature-card";
 
+// Feature list
 export const features = [
   {
     icon: Users,
@@ -43,6 +44,7 @@ export const features = [
   },
 ];
 
+// Grid component for displaying features
 interface FeaturesGridProps {
   activeIndex: number;
   currentColor: string;

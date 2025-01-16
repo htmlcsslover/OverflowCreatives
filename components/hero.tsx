@@ -37,7 +37,7 @@ export function Hero() {
               />
             </div>
 
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800 }}>
               Design your brand with real humans
               <span
                 className="text-sm md:text-lg font-normal ml-2 align-top inline-block"
@@ -51,10 +51,10 @@ export function Hero() {
             </h1>
 
             <div className="mt-4 space-y-4">
-              <h2 className="text-lg md:text-xl text-gray-400">
+              <h2 className="text-lg md:text-xl text-gray-400" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
                 Unlimited graphic design service for ambitious brands:
               </h2>
-              <ul className="space-y-2 text-gray-300 text-base md:text-lg">
+              <ul className="space-y-2 text-gray-300 text-base md:text-lg" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
                 <li className="flex items-center justify-center lg:justify-start">
                   <span className="text-[#FE5900] mr-2">✓</span>
                   Dedicated design team
@@ -74,11 +74,12 @@ export function Hero() {
               <Button
                 size="lg"
                 className="bg-[#FE5900] hover:bg-[#FF006E] text-white px-6 py-4 text-lg transform transition-all duration-300 hover:scale-105"
+                style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}
                 onClick={() => window.open("https://bit.ly/CallWithOverflow")}
               >
                 Book Your Free Design Call Today
               </Button>
-              <p className="text-gray-400 mt-4 text-sm">
+              <p className="text-gray-400 mt-4 text-sm" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
                 Companies that prioritize design experience a 41% increase in market share and a 50% boost in customer loyalty.
                 <a
                   href="https://landing.adobe.com/en/na/products/marketing-cloud/350450-forrester-design-led-business.html?utm_source=chatgpt.com"

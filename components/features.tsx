@@ -40,8 +40,8 @@ export function Features() {
           <div
             className={`inline-block mb-6 px-4 py-2 rounded-full ${badgeBgColor}`}
           >
-            <span
-              className={`text-lg font-semibold uppercase ${badgeTextColor}`}
+            <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 700 }}
+              className={`text-lg font-semibold uppercase ${badgeTextColor}` }
             >
               Our Services
             </span>
@@ -50,7 +50,7 @@ export function Features() {
           <h2 className={`text-4xl font-extrabold mb-4 ${textColor}`}>
             Everything you need
           </h2>
-          <p className={`text-lg max-w-2xl mx-auto ${textColor}/80`}>
+          <p className={`text-lg max-w-2xl mx-auto ${textColor}/80`} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
             Get all your design needs handled by our professional team with
             ease.
           </p>
