@@ -14,7 +14,7 @@ const timelineItems = [
   { hours: 8, task: "Stakeholder feedback" },
   { hours: 10, task: "Brand guidelines" },
   { hours: 14, task: "Asset preparation" },
-  { hours: "∞", task: "Revisions & tweaks..." },
+  { hours: "∞", task: "Revisions & tweaks" },
 ];
 
 export function Pricing() {
@@ -42,33 +42,31 @@ export function Pricing() {
         </motion.div>
 
         {/* Timeline Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-4xl mx-auto mb-20"
-        >
-          <div className="bg-white shadow-md rounded-2xl p-8">
-            {timelineItems.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="flex items-center gap-4 mb-4 last:mb-0"
-              >
-                <div className="flex-shrink-0 w-24 text-right">
-                  <span className="text-[#FE5900] font-mono">
-                    {item.hours} hrs
-                  </span>
-                </div>
-                <div className="flex-grow border-b border-gray-300 mx-4" />
-                <div className="flex-shrink-0 text-gray-800">{item.task}</div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+<motion.div
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  className="max-w-4xl mx-auto mb-20"
+>
+  <div className="bg-white shadow-md rounded-2xl p-6 sm:p-8">
+    {timelineItems.map((item, index) => (
+      <motion.div
+        key={index}
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.1 }}
+        className="flex items-center gap-2 sm:gap-4 mb-3 last:mb-0 text-sm sm:text-base"
+      >
+        <div className="flex-shrink-0 w-16 sm:w-24 text-right">
+          <span className="text-[#FE5900] font-mono">{item.hours} hrs</span>
+        </div>
+        <div className="flex-grow border-b border-gray-300 mx-2 sm:mx-4" />
+        <div className="flex-shrink-0 text-gray-800">{item.task}</div>
+      </motion.div>
+    ))}
+  </div>
+</motion.div>
 
         {/* "Choose Your Creative Flow" Header */}
         <motion.div
