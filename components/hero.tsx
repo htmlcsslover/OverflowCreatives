@@ -29,7 +29,7 @@ export function Hero() {
                 className="hidden lg:block"
               />
               <Image
-                src="/overflow-icon.svg"
+                src="/overflow-text-logo.svg"
                 alt="Overflow"
                 width={120}
                 height={120}
