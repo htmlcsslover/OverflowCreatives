@@ -79,28 +79,8 @@ export function ProcessVisualization() {
             >
               <ProcessStep
                 icon={step.icon}
-                title={
-                  <span
-                    style={{
-                      fontFamily: "'Outfit', sans-serif",
-                      fontWeight: 800,
-                      fontSize: "1.25rem",
-                    }}
-                  >
-                    {step.title}
-                  </span>
-                }
-                description={
-                  <span
-                    style={{
-                      fontFamily: "'Outfit', sans-serif",
-                      fontWeight: 500,
-                      fontSize: "1rem",
-                    }}
-                  >
-                    {step.description}
-                  </span>
-                }
+                title={step.title}
+                description={step.description}
                 isActive={activeStep === index}
                 isLast={index === processSteps.length - 1}
                 onClick={() => handleStepClick(index)}
