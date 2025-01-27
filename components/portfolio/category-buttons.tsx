@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Palette, PenTool, Layers } from "lucide-react";
+import { Palette, PenTool, Layers, CameraIcon } from "lucide-react";
 
 export const categories = [
   {
@@ -18,9 +18,9 @@ export const categories = [
     color: "#FF006E",
   },
   {
-    id: "illustration",
-    label: "Illustration",
-    icon: <PenTool className="w-4 h-4" />,
+    id: "photography",
+    label: "Product Photography",
+    icon: <CameraIcon className="w-4 h-4" />,
     color: "#B8FF02",
   },
 ];
@@ -38,7 +38,7 @@ export function CategoryButtons({ activeCategory, onSelect, isAutoPlaying }: Cat
         const isActive = activeCategory === category.id;
         const buttonStyle = isActive ? {
           backgroundColor: category.color,
-          color: category.id === "illustration" ? "black" : "white"
+          color: category.id === "photography" ? "black" : "white"
         } : {};
 
         return (
