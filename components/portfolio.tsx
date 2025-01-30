@@ -106,8 +106,8 @@ export function Portfolio() {
                 <Image
                   src={item.coverImage}
                   alt={item.title}
-                  layout="fill" // Use fill to make sure the image covers the area fully
-                  objectFit="cover" // Ensure the image covers the entire div
+                  fill
+                  style={{ objectFit: 'cover' }}
                   className="rounded-lg"
                 />
               </div>
