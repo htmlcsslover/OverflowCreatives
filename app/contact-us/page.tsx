@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 
 export default function PalpitateRedirect() {
-  const redirectUrl = 'https://overflowcreatives.com/';
+  const redirectUrl = 'https://overflowcreatives.com/philippines';
 
   useEffect(() => {
     // Perform the redirect
