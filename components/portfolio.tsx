@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { X } from "lucide-react";
@@ -21,13 +21,33 @@ const portfolioItems = [
 
 function ImageModal({ image, title, caption, onClose }: { image: string; title: string; caption: string; onClose: () => void; }) {
   return (
-    <motion.div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-      <div className="relative p-6 bg-white rounded-lg shadow-lg max-w-5xl w-full" onClick={(e) => e.stopPropagation()}>
-        <button onClick={onClose} className="absolute top-4 right-4 p-2 text-gray-600 hover:text-gray-800 focus:outline-none z-10" aria-label="Close image modal">
+    <motion.div 
+      className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 backdrop-blur-md" 
+      initial={{ opacity: 0 }} 
+      animate={{ opacity: 1 }} 
+      exit={{ opacity: 0 }} 
+      onClick={onClose}
+    >
+      <div 
+        className="relative p-6 bg-white rounded-lg shadow-lg max-w-5xl w-full max-h-[90vh] h-auto overflow-y-auto m-4 sm:m-8" 
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button 
+          onClick={onClose} 
+          className="absolute top-4 right-4 p-2 text-gray-600 hover:text-gray-800 focus:outline-none z-10" 
+          aria-label="Close image modal"
+        >
           <X className="w-6 h-6" />
         </button>
-        <div className="w-full h-auto">
-          <Image src={image} alt={title} layout="responsive" width={2400} height={1800} className="object-contain w-full rounded-lg" />
+        <div className="w-full h-full flex justify-center items-center">
+          <Image 
+            src={image} 
+            alt={title} 
+            layout="intrinsic" 
+            width={2400} 
+            height={1800} 
+            className="object-contain w-full max-h-[80vh] rounded-lg" 
+          />
         </div>
         <div className="p-6 text-center">
           <h3 className="text-3xl font-bold text-gray-900">{title}</h3>
@@ -38,10 +58,25 @@ function ImageModal({ image, title, caption, onClose }: { image: string; title: 
   );
 }
 
+
 export function Portfolio() {
   const [selectedItem, setSelectedItem] = useState<{ image: string; title: string; caption: string } | null>(null);
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
 
+  // Disable body scrolling when the modal is open
+  useEffect(() => {
+    if (selectedItem) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+
+    // Clean up the effect when the modal is closed or the component unmounts
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [selectedItem]);
+  
   return (
     <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
       <div className="container mx-auto px-4">
