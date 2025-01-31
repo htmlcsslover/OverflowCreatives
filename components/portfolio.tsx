@@ -37,37 +37,38 @@ function ImageModal({
         className="relative p-6 bg-white rounded-lg shadow-lg max-w-5xl w-full"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Minimal Close Button (no circle background) */}
+        {/* Minimal Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-white hover:text-gray-300 focus:outline-none z-10"
+          className="absolute top-4 right-4 p-2 text-gray-600 hover:text-gray-800 focus:outline-none z-10"
           aria-label="Close image modal"
         >
           <X className="w-6 h-6" />
         </button>
 
         {/* Image */}
-        <div className="w-full h-full relative">
+        <div className="w-full h-auto">
           <Image
             src={image}
             alt={title}
             layout="responsive"
             width={2400}
             height={1800}
-            className="object-contain w-full h-full rounded-lg"
+            className="object-contain w-full rounded-lg"
           />
         </div>
 
-        {/* Title and Caption */}
+        {/* Title and Scrollable Caption */}
         <div className="p-6 text-center">
           <h3 className="text-3xl font-bold text-gray-900">{title}</h3>
-          <p className="text-gray-600 mt-4">{caption}</p>
+          <div className="mt-4 max-h-40 overflow-y-auto px-2 text-gray-600">
+            {caption}
+          </div>
         </div>
       </div>
     </motion.div>
   );
 }
-
 export function Portfolio() {
   const [selectedItem, setSelectedItem] = useState<{ image: string; title: string; caption: string } | null>(null);
 
