@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { X } from "lucide-react";
+import { X, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const colorMap: { [key: string]: string } = {
   "/portfolio/cover_full_branding.webp": "#FFD902",
@@ -106,6 +107,23 @@ export function Portfolio() {
             </motion.div>
           ))}
         </div>
+        
+        {/* Full Portfolio Button */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }} 
+          whileInView={{ opacity: 1, y: 0 }} 
+          viewport={{ once: true }} 
+          className="text-center mt-12"
+        >
+          <Button
+            size="lg"
+            className="bg-gradient-to-r from-[#FE5900] to-[#FF006E] text-white hover:from-[#FF006E] hover:to-[#FE5900] px-8 py-6 text-lg transform transition-all duration-300 hover:scale-105 shadow-lg"
+            onClick={() => window.open("https://ovrflw.my.canva.site/portfolio", "_blank")}
+          >
+            View Full Portfolio
+            <ExternalLink className="ml-2 w-5 h-5" />
+          </Button>
+        </motion.div>
       </div>
       {selectedItem && <ImageModal image={selectedItem.image} title={selectedItem.title} caption={selectedItem.caption} onClose={() => setSelectedItem(null)} />}
     </section>
