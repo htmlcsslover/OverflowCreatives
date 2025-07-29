@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { X, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import dynamic from "next/dynamic";
 
 const colorMap: { [key: string]: string } = {
   "/portfolio/cover_full_branding.webp": "#FFD902",
@@ -20,45 +21,8 @@ const portfolioItems = [
   { coverImage: "/portfolio/cover_wellness_portfolio.webp", portfolioImage: "/portfolio/wellness_portfolio.webp", title: "Beauty Project - Wellness Spa", caption: "Beauty Project, a wellness spa aiming to provide high-end relaxation experiences, needed a brand identity that would convey luxury, professionalism, and elegance. This project involved creating a modern and sophisticated logo, social media content, and promotional materials that matched the serene, calming atmosphere of the spa. The design was focused on clean lines, soft tones, and a minimalist approach, reflecting the spa’s commitment to quality service and a tranquil experience. The final branding speaks to those seeking rejuvenation, with each element crafted to evoke a sense of calm and luxury." },
 ];
 
-function ImageModal({ image, title, caption, onClose }: { image: string; title: string; caption: string; onClose: () => void; }) {
-  return (
-    <motion.div 
-      className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 backdrop-blur-md" 
-      initial={{ opacity: 0 }} 
-      animate={{ opacity: 1 }} 
-      exit={{ opacity: 0 }} 
-      onClick={onClose}
-    >
-      <div 
-        className="relative p-6 bg-white rounded-lg shadow-lg max-w-5xl w-full max-h-[90vh] h-auto overflow-y-auto m-4 sm:m-8" 
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button 
-          onClick={onClose} 
-          className="absolute top-4 right-4 p-2 text-gray-600 hover:text-gray-800 focus:outline-none z-10" 
-          aria-label="Close image modal"
-        >
-          <X className="w-6 h-6" />
-        </button>
-        <div className="w-full h-full flex justify-center items-center">
-          <Image 
-            src={image} 
-            alt={title} 
-            layout="intrinsic" 
-            width={2400} 
-            height={1800} 
-            className="object-contain w-full max-h-[80vh] rounded-lg" 
-          />
-        </div>
-        <div className="p-6 text-center">
-          <h3 className="text-3xl font-bold text-gray-900">{title}</h3>
-          <div className="mt-4 max-h-40 overflow-y-auto px-2 text-gray-600">{caption}</div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
+// Dynamically import the PortfolioModal only when needed
+const PortfolioModal = dynamic(() => import("./portfolio-modal").then(mod => mod.PortfolioModal), { ssr: false });
 
 export function Portfolio() {
   const [selectedItem, setSelectedItem] = useState<{ image: string; title: string; caption: string } | null>(null);
@@ -71,7 +35,6 @@ export function Portfolio() {
     } else {
       document.body.style.overflow = 'auto';
     }
-
     // Clean up the effect when the modal is closed or the component unmounts
     return () => {
       document.body.style.overflow = 'auto';
@@ -98,7 +61,7 @@ export function Portfolio() {
                 {hoveredItem === item.coverImage ? (
                   <div className="absolute inset-0" style={{ backgroundColor: colorMap[item.coverImage] }} />
                 ) : (
-                  <Image src={item.coverImage} alt={item.title} fill style={{ objectFit: 'cover' }} className="rounded-lg" />
+                  <Image src={item.coverImage} alt={item.title} fill style={{ objectFit: 'cover' }} className="rounded-lg" priority={index === 0} />
                 )}
               </div>
               <motion.div initial={{ opacity: 0 }} whileHover={{ opacity: 1 }} className="absolute inset-0 bg-black/60 flex flex-col justify-center items-center text-white text-center p-4 rounded-lg">
@@ -125,7 +88,12 @@ export function Portfolio() {
           </Button>
         </motion.div>
       </div>
-      {selectedItem && <ImageModal image={selectedItem.image} title={selectedItem.title} caption={selectedItem.caption} onClose={() => setSelectedItem(null)} />}
+      {selectedItem && (
+        <PortfolioModal 
+          item={{ image: selectedItem.image, title: selectedItem.title, description: selectedItem.caption, category: "" }}
+          onClose={() => setSelectedItem(null)}
+        />
+      )}
     </section>
   );
 }
