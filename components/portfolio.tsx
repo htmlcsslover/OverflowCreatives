@@ -61,7 +61,7 @@ export function Portfolio() {
                 {hoveredItem === item.coverImage ? (
                   <div className="absolute inset-0" style={{ backgroundColor: colorMap[item.coverImage] }} />
                 ) : (
-                  <Image src={item.coverImage} alt={item.title} fill style={{ objectFit: 'cover' }} className="rounded-lg" priority={index === 0} />
+                  <Image src={item.coverImage} alt={item.title} fill style={{ objectFit: 'cover' }} className="rounded-lg" priority={index === 0} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw" />
                 )}
               </div>
               <motion.div initial={{ opacity: 0 }} whileHover={{ opacity: 1 }} className="absolute inset-0 bg-black/60 flex flex-col justify-center items-center text-white text-center p-4 rounded-lg">
