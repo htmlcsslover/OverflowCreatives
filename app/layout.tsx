@@ -17,6 +17,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon" />
+        <link rel="preload" as="image" href="/portfolio/cover_full_branding.webp" type="image/webp" />
 
         {/* Open Graph Meta Tags */}
         <meta property="og:image" content="/overflow-text-logo.svg" />

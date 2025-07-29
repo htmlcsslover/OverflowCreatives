@@ -7,4 +7,14 @@ const nextConfig = {
   images: { unoptimized: true },
 };
 
-module.exports = nextConfig;
+const withBundleAnalyzer = require('@next/bundle-analyzer')({
+  enabled: process.env.ANALYZE === 'true',
+});
+
+module.exports = withBundleAnalyzer({
+  experimental: {
+    legacyBrowsers: false,
+    browsersListForSwc: true,
+  },
+  ...nextConfig,
+});
